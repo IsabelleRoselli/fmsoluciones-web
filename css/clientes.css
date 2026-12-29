@@ -1,0 +1,425 @@
+/* =====================================================
+   PÁGINA CLIENTES
+===================================================== */
+
+.clients-page {
+
+    position: relative;
+
+    min-height: calc(100vh - 90px);
+
+    padding: 155px 0 100px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(227,6,19,.035),
+            transparent 40%
+        ),
+        #080808;
+}
+
+
+/* =====================================================
+   PALABRA DE FONDO
+===================================================== */
+
+.clients-background-word {
+
+    position: absolute;
+
+    top: 125px;
+
+    right: -10px;
+
+    z-index: 0;
+
+    color: rgba(255,255,255,.025);
+
+    font-size: 105px;
+
+    font-weight: 900;
+
+    letter-spacing: -5px;
+
+    pointer-events: none;
+
+    user-select: none;
+}
+
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.clients-content {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   TÍTULO
+===================================================== */
+
+.clients-title {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 55px;
+}
+
+
+.clients-title > span {
+
+    padding-top: 7px;
+
+    color: var(--red);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.clients-title h1 {
+
+    font-size: 32px;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+
+.clients-title h1 strong {
+
+    color: var(--red);
+}
+
+
+.clients-title p {
+
+    margin-top: 8px;
+
+    color: #777;
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   GRID DE CLIENTES
+===================================================== */
+
+.clients-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.client-card {
+
+    height: 220px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151515,
+            #0c0c0c
+        );
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+}
+
+
+/* LÍNEA ROJA */
+
+.client-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--red);
+
+    transition: width .4s ease;
+}
+
+
+/* DETALLE LATERAL */
+
+.client-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -35px;
+
+    top: 50%;
+
+    width: 70px;
+
+    height: 70px;
+
+    border: 1px solid rgba(227,6,19,.08);
+
+    transform:
+        translateY(-50%)
+        rotate(45deg);
+
+    transition: .4s;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.client-card:hover {
+
+    transform: translateY(-8px);
+
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #0d0d0d
+        );
+
+    border-color:
+        rgba(227,6,19,.55);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.45),
+        0 0 25px rgba(227,6,19,.05);
+}
+
+
+.client-card:hover::before {
+
+    width: 100%;
+}
+
+
+.client-card:hover::after {
+
+    right: 10px;
+
+    border-color:
+        rgba(227,6,19,.22);
+
+    transform:
+        translateY(-50%)
+        rotate(45deg)
+        scale(1.2);
+}
+
+
+/* =====================================================
+   NÚMERO
+===================================================== */
+
+.client-number {
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 17px;
+
+    color: #444;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+
+.client-card:hover .client-number {
+
+    color: var(--red);
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.client-card img {
+
+    width: 82%;
+    height: 82%;
+
+    object-fit: contain;
+
+    filter:
+        grayscale(100%)
+        brightness(1.45);
+
+    opacity: .68;
+
+    transition:
+        filter .45s ease,
+        opacity .45s ease,
+        transform .45s ease;
+}
+
+/* HOVER LOGO */
+
+.client-card:hover img {
+
+    filter:
+        grayscale(0%)
+        brightness(1);
+
+    opacity: 1;
+
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   DETALLE INFERIOR
+===================================================== */
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .clients-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .clients-page {
+
+        padding: 125px 0 65px;
+
+    }
+
+
+    .clients-background-word {
+
+        top: 100px;
+
+        right: -5px;
+
+        font-size: 65px;
+
+        letter-spacing: -3px;
+
+    }
+
+
+    .clients-title {
+
+        margin-bottom: 35px;
+
+    }
+
+
+    .clients-title h1 {
+
+        font-size: 25px;
+
+    }
+
+
+    .clients-title p {
+
+        font-size: 9px;
+
+    }
+
+
+    .clients-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+
+    }
+
+
+    .client-card {
+
+        height: 190px;
+
+    }
+
+
+    .client-card img {
+
+        max-width: 180px;
+
+        max-height: 75px;
+
+    }
+
+}
