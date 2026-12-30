@@ -82,18 +82,77 @@ if (menuToggle && nav) {
    FORMULARIO
 ===================================================== */
 
-const form = document.getElementById('mainForm');
+/* =====================================================
+   FORMULARIO DE CONTACTO - FM SOLUCIONES
+===================================================== */
 
+const form = document.getElementById('mainForm');
 
 if (form) {
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
 
         e.preventDefault();
 
-        alert('¡Gracias! Tu consulta ha sido enviada.');
+        const button = form.querySelector('button[type="submit"]');
+        const originalText = button.innerHTML;
 
-        form.reset();
+        const formData = new FormData(form);
+
+        const data = {
+            nombre: formData.get('nombre')?.trim(),
+            telefono: formData.get('telefono')?.trim(),
+            email: formData.get('email')?.trim(),
+            mensaje: formData.get('mensaje')?.trim(),
+            website: formData.get('website') || ''
+        };
+
+        if (!data.nombre || !data.telefono ||
+            !data.email || !data.mensaje) {
+            alert('Por favor, completá todos los campos.');
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'ENVIANDO CONSULTA...';
+
+        try {
+
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || 'No se pudo enviar la consulta.');
+            }
+
+            form.reset();
+
+            button.textContent = '¡CONSULTA ENVIADA!';
+
+            alert('¡Gracias! Recibimos tu consulta. Nos pondremos en contacto a la brevedad.');
+
+        } catch (error) {
+
+            console.error('Error al enviar:', error);
+
+            alert('No pudimos enviar tu consulta. Por favor, intentá nuevamente.');
+
+        } finally {
+
+            button.disabled = false;
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 3000);
+
+        }
 
     });
 

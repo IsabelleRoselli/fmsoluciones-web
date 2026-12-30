@@ -261,8 +261,174 @@ textarea {
 
     object-fit: cover;
 }
+/* =====================================================
+   SOBRE NOSOTROS
+===================================================== */
+
+.about {
+
+    padding: 0;
+
+    background: #090909;
+
+    border-top: 1px solid rgba(227,6,19,.55);
+    box-shadow: 0 -1px 5px rgba(227,6,19,.25), 0 -3px 12px rgba(227,6,19,.08);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.about-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    min-height: 430px;
+}
 
 
+/* IMAGEN */
+
+.about-image {
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.about-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 65%,
+            rgba(9,9,9,.95)
+        );
+}
+
+.about-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* CONTENIDO */
+
+.about-content {
+
+    padding: 60px 50px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.about-title {
+
+    margin-bottom: 25px;
+}
+
+.about-title h2 {
+
+    font-size: 27px;
+
+    font-weight: 800;
+}
+
+.about-title h2 span {
+
+    color: var(--red);
+}
+
+.about-title p {
+
+    margin-top: 8px;
+
+    color: #888;
+
+    font-size: 10px;
+}
+
+
+/* TEXTO */
+
+.about-description {
+
+    max-width: 550px;
+
+    margin-bottom: 13px;
+
+    color: #aaa;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+}
+
+
+/* FEATURES */
+
+.about-features {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.about-feature {
+
+    padding: 13px 8px;
+
+    border-top: 1px solid rgba(227,6,19,.5);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.about-feature i {
+
+    color: var(--red);
+
+    font-size: 16px;
+}
+
+.about-feature strong {
+
+    display: block;
+
+    font-size: 7px;
+}
+
+.about-feature span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #777;
+
+    font-size: 7px;
+
+}
 /* =====================================================
    SERVICIOS
 ===================================================== */
@@ -503,319 +669,210 @@ textarea {
 .service-card > a:hover {
 
     color: var(--red);
+
+
 }
-
-
-/* =====================================================
-   SOBRE NOSOTROS
-===================================================== */
-
-.about {
-
-    padding: 0;
-
-    background: #090909;
-
-    border-top: 1px solid rgba(227,6,19,.55);
-    box-shadow: 0 -1px 5px rgba(227,6,19,.25), 0 -3px 12px rgba(227,6,19,.08);
-    border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.about-container {
-
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    min-height: 430px;
-}
-
-
-/* IMAGEN */
-
-.about-image {
-
-    position: relative;
-
-    overflow: hidden;
-}
-
-.about-image::after {
-
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent 65%,
-            rgba(9,9,9,.95)
-        );
-}
-
-.about-image img {
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-}
-
-
-/* CONTENIDO */
-
-.about-content {
-
-    padding: 60px 50px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-}
-
-.about-title {
-
-    margin-bottom: 25px;
-}
-
-.about-title h2 {
-
-    font-size: 27px;
-
-    font-weight: 800;
-}
-
-.about-title h2 span {
-
-    color: var(--red);
-}
-
-.about-title p {
-
-    margin-top: 8px;
-
-    color: #888;
-
-    font-size: 10px;
-}
-
-
-/* TEXTO */
-
-.about-description {
-
-    max-width: 550px;
-
-    margin-bottom: 13px;
-
-    color: #aaa;
-
-    font-size: 11px;
-
-    line-height: 1.8;
-}
-
-
-/* FEATURES */
-
-.about-features {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 8px;
-
-    margin-top: 25px;
-}
-
-.about-feature {
-
-    padding: 13px 8px;
-
-    border-top: 1px solid rgba(227,6,19,.5);
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-}
-
-.about-feature i {
-
-    color: var(--red);
-
-    font-size: 16px;
-}
-
-.about-feature strong {
-
-    display: block;
-
-    font-size: 7px;
-}
-
-.about-feature span {
-
-    display: block;
-
-    margin-top: 3px;
-
-    color: #777;
-
-    font-size: 7px;
-}
-
-
 /* =====================================================
    PROYECTOS
 ===================================================== */
 
+/* =====================================================
+   PROYECTOS - GALERÍA ANIMADA
+===================================================== */
+
 .projects {
-
     padding: 75px 0 85px;
-
     background: #080808;
+
     border-top: 1px solid rgba(227,6,19,.55);
     border-bottom: 1px solid rgba(227,6,19,.75);
+
     box-shadow:
         0 -1px 5px rgba(227,6,19,.25),
         0 -3px 12px rgba(227,6,19,.08),
-        0 1px 5px rgba(227,6,19,.35),
-        0 3px 12px rgba(227,6,19,.10);
+        0 1px 5px rgba(227,6,19,.35);
 }
-
 
 /* GRID */
 
 .projects-grid {
-
     display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+    align-items: stretch;
 }
 
-
-/* CARD */
+/* TARJETAS */
 
 .project-card {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
 
     background: #111;
-
     border: 1px solid rgba(255,255,255,.15);
 
-    transition: .3s;
+    cursor: pointer;
+    isolation: isolate;
 
-    overflow: hidden;
+    transition:
+        transform .45s ease,
+        border-color .35s ease,
+        box-shadow .45s ease;
 }
 
-.project-card:hover {
+/* IMAGEN */
 
-    transform: translateY(-5px);
+.project-card img {
+    width: 100%;
+    height: 100%;
 
-    border-color: rgba(227,6,19,.7);
+    display: block;
+    object-fit: cover;
+
+    transition: transform .65s ease;
 }
 
+/* SOMBREADO */
 
-/* IMÁGENES */
-
-.project-images {
-
-    display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    height: 190px;
-}
-
-.project-image {
-
-    position: relative;
-
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            #252525,
-            #101010
-        );
-}
-
-.project-image + .project-image {
-
-    border-left: 1px solid rgba(255,255,255,.12);
-}
-
-
-/* BADGE */
-
-.project-image > span {
+.project-card::after {
+    content: "";
 
     position: absolute;
+    inset: 0;
 
-    top: 8px;
-    left: 8px;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.95) 0%,
+        rgba(0,0,0,.35) 45%,
+        transparent 100%
+    );
 
+    opacity: .85;
+    transition: opacity .4s ease;
+}
+
+/* INFORMACIÓN */
+
+.project-overlay {
+    position: absolute;
     z-index: 2;
 
-    padding: 5px 7px;
+    left: 20px;
+    right: 15px;
+    bottom: 20px;
+
+    color: white;
+
+    transform: translateY(8px);
+    transition: transform .4s ease;
+}
+
+.project-overlay span {
+    display: inline-block;
+
+    margin-bottom: 10px;
+    padding: 5px 9px;
 
     background: var(--red);
 
     color: white;
 
-    font-size: 7px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
 
+.project-overlay h3 {
+    font-size: 14px;
     font-weight: 800;
 }
 
+.project-overlay p {
+    margin-top: 8px;
 
-/* PLACEHOLDER */
-
-.image-placeholder {
-
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    color: #555;
-
-    font-size: 7px;
-
-    letter-spacing: 1px;
-}
-
-
-/* TÍTULO */
-
-.project-card h3 {
-
-    padding: 16px;
-
-    text-align: center;
-
+    color: #ddd;
     font-size: 9px;
 
-    font-weight: 800;
+    opacity: 0;
+    transition: opacity .35s ease;
 }
 
+/* ANIMACIÓN AL PASAR EL MOUSE */
+
+.project-card:hover {
+    transform: scale(1.045);
+
+    z-index: 5;
+
+    border-color: var(--red);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.65),
+        0 0 12px rgba(227,6,19,.18);
+}
+
+.project-card:hover img {
+    transform: scale(1.12);
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+.project-card:hover .project-overlay {
+    transform: translateY(0);
+}
+
+.project-card:hover .project-overlay p {
+    opacity: 1;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 750px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .project-card {
+        height: 280px;
+    }
+
+    .project-overlay {
+        transform: none;
+    }
+
+    .project-overlay p {
+        opacity: 1;
+    }
+
+}
+
+/* REDUCIR ANIMACIONES SI EL USUARIO LO PREFIERE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card,
+    .project-card img,
+    .project-overlay,
+    .project-overlay p {
+        transition: none;
+    }
+
+}
 
 /* =====================================================
    CONTACTO
@@ -1303,185 +1360,172 @@ textarea {
    CARTERA DE CLIENTES
 ===================================================== */
 
+/* =====================================================
+   CARTERA DE CLIENTES - GALERÍA
+===================================================== */
+
 .clients {
-
     padding: 70px 0 75px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #090909,
-            #0d0d0d
-        );
+    background: linear-gradient(180deg, #090909, #0d0d0d);
 
     border-top: 1px solid rgba(227,6,19,.75);
-
     border-bottom: 1px solid rgba(227,6,19,.35);
 
     box-shadow:
-        0 -1px 5px rgba(227,6,19,.40),
-        0 -3px 12px rgba(227,6,19,.10);
+        0 -1px 5px rgba(227,6,19,.25);
 }
 
-
-/* =====================================================
-   GRID DE LOGOS
-===================================================== */
+/* GRID DE CLIENTES */
 
 .clients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
 
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    border-top: 1px solid rgba(255,255,255,.12);
-
-    border-left: 1px solid rgba(255,255,255,.12);
+    width: 100%;
 }
 
-
-/* =====================================================
-   CADA CLIENTE
-===================================================== */
+/* TARJETAS */
 
 .client-logo {
+    flex: 0 1 calc((100% - 54px) / 4);
 
-    height: 130px;
+    min-width: 0;
+    height: 155px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    padding: 25px 35px;
-
-    background: #0c0c0c;
-
-    border-right: 1px solid rgba(255,255,255,.12);
-
-    border-bottom: 1px solid rgba(255,255,255,.12);
+    padding: 22px;
 
     position: relative;
+    overflow: hidden;
 
-    transition: .35s;
+    background: #f1f1f1;
+
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 3px;
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
 }
 
-
-/*
-   Pequeño detalle rojo en la esquina
-*/
+/* DETALLE ROJO */
 
 .client-logo::before {
-
     content: "";
 
     position: absolute;
-
     top: 0;
     left: 0;
 
     width: 0;
-    height: 2px;
+    height: 3px;
 
     background: var(--red);
 
-    transition: .35s;
+    transition: width .35s ease;
 }
 
-
-.client-logo:hover {
-
-    background: #121212;
-
-}
-
-
-.client-logo:hover::before {
-
-    width: 100%;
-
-}
-
-
-/* =====================================================
-   LOGOS
-===================================================== */
+/* LOGOTIPOS */
 
 .client-logo img {
+    display: block;
 
-    max-width: 150px;
+    width: 100%;
+    height: 100%;
 
-    max-height: 65px;
-
-    width: auto;
-    height: auto;
+    max-width: 190px;
+    max-height: 100px;
 
     object-fit: contain;
 
-    /*
-       Hace que todos los logos tengan
-       una apariencia uniforme.
-    */
-
-    filter:
-        grayscale(100%)
-        brightness(1.35);
-
-    opacity: .72;
-
-    transition: .4s;
-}
-
-
-.client-logo:hover img {
-
-    filter:
-        grayscale(0%)
-        brightness(1);
-
+    filter: none;
     opacity: 1;
 
-    transform: scale(1.05);
-
+    transition:
+        transform .4s ease,
+        filter .4s ease;
 }
-/* =====================================================
-   CLIENTES - MOBILE
-===================================================== */
 
-@media (max-width: 750px) {
+/* EFECTO HOVER */
 
-    .clients {
+.client-logo:hover {
+    transform: translateY(-5px);
 
-        padding: 55px 0;
+    background: #ffffff;
 
-    }
+    border-color: var(--red);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.4),
+        0 0 10px rgba(227,6,19,.15);
+}
+
+.client-logo:hover::before {
+    width: 100%;
+}
+
+.client-logo:hover img {
+    transform: scale(1.08);
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
 
     .clients-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
+        gap: 15px;
     }
 
     .client-logo {
+        flex-basis: calc((100% - 15px) / 2);
+        height: 140px;
+    }
 
-        height: 105px;
+}
 
-        padding: 18px;
+/* CELULARES */
 
+@media (max-width: 550px) {
+
+    .clients {
+        padding: 55px 0;
+    }
+
+    .clients-grid {
+        gap: 12px;
+    }
+
+    .client-logo {
+        flex-basis: calc((100% - 12px) / 2);
+        height: 120px;
+        padding: 15px;
     }
 
     .client-logo img {
-
-        max-width: 115px;
-
-        max-height: 50px;
-
+        max-width: 145px;
+        max-height: 80px;
     }
 
-}/* =====================================================
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 350px) {
+
+    .client-logo {
+        flex-basis: 100%;
+    }
+
+}
+
+/* =====================================================
    SCROLLBAR PERSONALIZADA
 ===================================================== */
 
