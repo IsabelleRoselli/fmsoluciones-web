@@ -1,15 +1,12 @@
+
 /* =====================================================
    PÁGINA CLIENTES
 ===================================================== */
 
 .clients-page {
-
     position: relative;
-
     min-height: calc(100vh - 90px);
-
     padding: 155px 0 100px;
-
     overflow: hidden;
 
     background:
@@ -21,319 +18,219 @@
         #080808;
 }
 
-
 /* =====================================================
    PALABRA DE FONDO
 ===================================================== */
 
 .clients-background-word {
-
     position: absolute;
-
     top: 125px;
-
     right: -10px;
-
     z-index: 0;
 
     color: rgba(255,255,255,.025);
-
     font-size: 105px;
-
     font-weight: 900;
-
     letter-spacing: -5px;
 
     pointer-events: none;
-
     user-select: none;
 }
-
 
 /* =====================================================
    CONTENIDO
 ===================================================== */
 
-.clients-content {
-
+.clients-page .clients-content {
     position: relative;
-
     z-index: 2;
 }
-
 
 /* =====================================================
    TÍTULO
 ===================================================== */
 
-.clients-title {
-
+.clients-page .clients-title {
     display: flex;
-
     align-items: flex-start;
-
     gap: 18px;
-
     margin-bottom: 55px;
 }
 
-
-.clients-title > span {
-
+.clients-page .clients-title > span {
     padding-top: 7px;
-
     color: var(--red);
-
     font-size: 10px;
-
     font-weight: 800;
-
     letter-spacing: 2px;
 }
 
-
-.clients-title h1 {
-
+.clients-page .clients-title h1 {
     font-size: 32px;
-
     line-height: 1.05;
-
     font-weight: 800;
-
     letter-spacing: -1px;
 }
 
-
-.clients-title h1 strong {
-
+.clients-page .clients-title h1 strong {
     color: var(--red);
 }
 
-
-.clients-title p {
-
+.clients-page .clients-title p {
     margin-top: 8px;
-
     color: #777;
-
     font-size: 10px;
 }
-
 
 /* =====================================================
    GRID DE CLIENTES
 ===================================================== */
 
-.clients-grid {
-
+.clients-page .clients-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
-
 /* =====================================================
-   CARD
+   TARJETAS INVISIBLES + APARICIÓN
 ===================================================== */
 
-.client-card {
-
+.clients-page .client-card {
     height: 220px;
-
     position: relative;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    padding: 35px;
+    padding: 8px;
 
-    background:
-        linear-gradient(
-            145deg,
-            #151515,
-            #0c0c0c
-        );
-
-    border: 1px solid rgba(255,255,255,.13);
+    background: transparent;
+    border: 1px solid transparent;
 
     overflow: hidden;
 
+    opacity: 0;
+    transform: translateY(30px);
+
+    animation: clientAppear .8s cubic-bezier(.2,.65,.3,1) forwards;
+
     transition:
-        transform .35s ease,
-        border-color .35s ease,
-        background .35s ease,
-        box-shadow .35s ease;
+        transform .4s ease,
+        border-color .4s ease;
 }
 
+/* APARICIÓN UNO POR UNO */
 
-/* LÍNEA ROJA */
+.clients-page .client-card:nth-child(1) { animation-delay: .10s; }
+.clients-page .client-card:nth-child(2) { animation-delay: .22s; }
+.clients-page .client-card:nth-child(3) { animation-delay: .34s; }
+.clients-page .client-card:nth-child(4) { animation-delay: .46s; }
+.clients-page .client-card:nth-child(5) { animation-delay: .58s; }
+.clients-page .client-card:nth-child(6) { animation-delay: .70s; }
+.clients-page .client-card:nth-child(7) { animation-delay: .82s; }
+.clients-page .client-card:nth-child(8) { animation-delay: .94s; }
+.clients-page .client-card:nth-child(9) { animation-delay: 1.06s; }
+.clients-page .client-card:nth-child(n+10) { animation-delay: 1.18s; }
 
-.client-card::before {
+/* ANIMACIÓN DE ENTRADA */
 
-    content: "";
+@keyframes clientAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
 
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 0;
-
-    height: 2px;
-
-    background: var(--red);
-
-    transition: width .4s ease;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+/* ELIMINAR DECORACIONES ANTERIORES */
 
-/* DETALLE LATERAL */
-
-.client-card::after {
-
-    content: "";
-
-    position: absolute;
-
-    right: -35px;
-
-    top: 50%;
-
-    width: 70px;
-
-    height: 70px;
-
-    border: 1px solid rgba(227,6,19,.08);
-
-    transform:
-        translateY(-50%)
-        rotate(45deg);
-
-    transition: .4s;
+.clients-page .client-card::before {
+    display: none;
 }
 
+/* NÚMERO OCULTO */
+
+.clients-page .client-number {
+    display: none;
+}
 
 /* =====================================================
-   HOVER
+   LOGOS - FILTRO OSCURO
 ===================================================== */
 
-.client-card:hover {
+.clients-page .client-card img {
+    display: block;
 
-    transform: translateY(-8px);
+    width: 96%;
+    height: 96%;
 
-    background:
-        linear-gradient(
-            145deg,
-            #181818,
-            #0d0d0d
-        );
-
-    border-color:
-        rgba(227,6,19,.55);
-
-    box-shadow:
-        0 15px 35px rgba(0,0,0,.45),
-        0 0 25px rgba(227,6,19,.05);
-}
-
-
-.client-card:hover::before {
-
-    width: 100%;
-}
-
-
-.client-card:hover::after {
-
-    right: 10px;
-
-    border-color:
-        rgba(227,6,19,.22);
-
-    transform:
-        translateY(-50%)
-        rotate(45deg)
-        scale(1.2);
-}
-
-
-/* =====================================================
-   NÚMERO
-===================================================== */
-
-.client-number {
-
-    position: absolute;
-
-    top: 15px;
-
-    left: 17px;
-
-    color: #444;
-
-    font-size: 8px;
-
-    font-weight: 800;
-
-    letter-spacing: 1px;
-
-    transition: .3s;
-}
-
-
-.client-card:hover .client-number {
-
-    color: var(--red);
-}
-
-
-/* =====================================================
-   LOGO
-===================================================== */
-
-.client-card img {
-
-    width: 82%;
-    height: 82%;
+    max-width: 100%;
+    max-height: 100%;
 
     object-fit: contain;
 
-    filter:
-        grayscale(100%)
-        brightness(1.45);
+    filter: brightness(.65);
+    opacity: .85;
 
-    opacity: .68;
+    position: relative;
+    z-index: 1;
 
     transition:
         filter .45s ease,
         opacity .45s ease,
-        transform .45s ease;
+        transform .5s cubic-bezier(.2,.7,.3,1);
 }
 
-/* HOVER LOGO */
+/* =====================================================
+   CAPA OSCURA SOBRE EL LOGO
+===================================================== */
 
-.client-card:hover img {
+.clients-page .client-card::after {
+    content: "";
 
-    filter:
-        grayscale(0%)
-        brightness(1);
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,.12);
 
     opacity: 1;
 
-    transform: scale(1.08);
+    pointer-events: none;
+    z-index: 2;
+
+    transition: opacity .4s ease;
 }
 
-
 /* =====================================================
-   DETALLE INFERIOR
+   EFECTO HOVER
 ===================================================== */
 
+.clients-page .client-card:hover {
+    transform: translateY(-4px);
+    background: transparent;
+    border-color: rgba(227,6,19,.18);
+    box-shadow: none;
+}
+
+/* DESAPARECE LA CAPA OSCURA */
+
+.clients-page .client-card:hover::after {
+    opacity: 0;
+}
+
+/* LOGO ILUMINADO Y AMPLIADO */
+
+.clients-page .client-card:hover img {
+    filter: brightness(1);
+    opacity: 1;
+    transform: scale(1.13);
+}
 
 /* =====================================================
    TABLET
@@ -341,15 +238,14 @@
 
 @media (max-width: 1000px) {
 
-    .clients-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
+    .clients-page .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .clients-page .client-card {
+        height: 190px;
+    }
 }
-
 
 /* =====================================================
    MOBILE
@@ -358,68 +254,73 @@
 @media (max-width: 750px) {
 
     .clients-page {
-
         padding: 125px 0 65px;
-
     }
-
 
     .clients-background-word {
-
         top: 100px;
-
         right: -5px;
-
         font-size: 65px;
-
         letter-spacing: -3px;
-
     }
 
-
-    .clients-title {
-
+    .clients-page .clients-title {
         margin-bottom: 35px;
-
     }
 
-
-    .clients-title h1 {
-
+    .clients-page .clients-title h1 {
         font-size: 25px;
-
     }
 
-
-    .clients-title p {
-
+    .clients-page .clients-title p {
         font-size: 9px;
-
     }
 
+    .clients-page .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 
-    .clients-grid {
+    .clients-page .client-card {
+        height: 145px;
+        padding: 5px;
+    }
 
+    .clients-page .client-card img {
+        width: 96%;
+        height: 96%;
+    }
+}
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .clients-page .clients-grid {
         grid-template-columns: 1fr;
-
-        gap: 14px;
-
     }
 
+    .clients-page .client-card {
+        height: 175px;
+    }
+}
 
-    .client-card {
+/* =====================================================
+   ACCESIBILIDAD
+===================================================== */
 
-        height: 190px;
+@media (prefers-reduced-motion: reduce) {
 
+    .clients-page .client-card {
+        opacity: 1;
+        transform: none;
+        animation: none;
     }
 
-
-    .client-card img {
-
-        max-width: 180px;
-
-        max-height: 75px;
-
+    .clients-page .client-card img,
+    .clients-page .client-card::after {
+        transition: none;
     }
-
 }

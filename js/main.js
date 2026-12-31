@@ -209,3 +209,56 @@ window.addEventListener('scroll', () => {
     });
 
 });
+/* ==========================================
+   APARICIÓN PROGRESIVA AL HACER SCROLL
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elements = document.querySelectorAll(`
+        .about-container,
+        .services .section-title,
+        .services > .container > p,
+        .service-card,
+        .projects .section-title,
+        .project-card,
+        .clients .section-title,
+        .client-logo,
+        .contact-info,
+        .contact-form-container
+    `);
+
+    elements.forEach((element, index) => {
+        element.classList.add("reveal");
+
+        if (
+            element.matches(".service-card, .project-card, .client-logo")
+        ) {
+            const position = Array.from(element.parentElement.children)
+                .indexOf(element);
+
+            element.style.setProperty(
+                "--reveal-delay",
+                `${position * 120}ms`
+            );
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(element => observer.observe(element));
+
+});

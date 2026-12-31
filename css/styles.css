@@ -1357,57 +1357,39 @@ textarea {
 
 }
 /* =====================================================
-   CARTERA DE CLIENTES
-===================================================== */
-
-/* =====================================================
    CARTERA DE CLIENTES - GALERÍA
 ===================================================== */
 
 .clients {
     padding: 70px 0 75px;
     background: linear-gradient(180deg, #090909, #0d0d0d);
-
-    border-top: 1px solid rgba(227,6,19,.75);
-    border-bottom: 1px solid rgba(227,6,19,.35);
-
-    box-shadow:
-        0 -1px 5px rgba(227,6,19,.25);
+    border-top: 1px solid rgba(227, 6, 19, .75);
+    border-bottom: 1px solid rgba(227, 6, 19, .35);
+    box-shadow: 0 -1px 5px rgba(227, 6, 19, .25);
 }
 
-/* GRID DE CLIENTES */
-
+/* CUADRÍCULA: 4 LOGOS POR FILA EN ESCRITORIO */
 .clients-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
-
     width: 100%;
+    align-items: stretch;
 }
 
-/* TARJETAS */
-
+/* TARJETAS DE CLIENTES */
 .client-logo {
-    flex: 0 1 calc((100% - 54px) / 4);
-
     min-width: 0;
-    height: 155px;
-
+    min-height: 155px;
+    padding: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    padding: 22px;
-
     position: relative;
     overflow: hidden;
-
     background: #f1f1f1;
-
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255, 255, 255, .18);
     border-radius: 3px;
-
     transition:
         transform .35s ease,
         background .35s ease,
@@ -1415,56 +1397,39 @@ textarea {
         box-shadow .35s ease;
 }
 
-/* DETALLE ROJO */
-
+/* DETALLE ROJO SUPERIOR */
 .client-logo::before {
     content: "";
-
     position: absolute;
     top: 0;
     left: 0;
-
     width: 0;
     height: 3px;
-
     background: var(--red);
-
     transition: width .35s ease;
 }
 
-/* LOGOTIPOS */
-
+/* LOGOTIPOS: MANTENER PROPORCIONES SIN ESTIRAR */
 .client-logo img {
     display: block;
-
     width: 100%;
-    height: 100%;
-
-    max-width: 190px;
-    max-height: 100px;
-
+    height: 110px;
+    max-width: 220px;
     object-fit: contain;
-
+    object-position: center;
     filter: none;
     opacity: 1;
-
-    transition:
-        transform .4s ease,
-        filter .4s ease;
+    transition: transform .4s ease;
 }
 
 /* EFECTO HOVER */
-
 .client-logo:hover {
     transform: translateY(-5px);
-
-    background: #ffffff;
-
+    background: #fff;
     border-color: var(--red);
-
     box-shadow:
-        0 8px 25px rgba(0,0,0,.4),
-        0 0 10px rgba(227,6,19,.15);
+        0 8px 25px rgba(0, 0, 0, .4),
+        0 0 10px rgba(227, 6, 19, .15);
 }
 
 .client-logo:hover::before {
@@ -1472,28 +1437,23 @@ textarea {
 }
 
 .client-logo:hover img {
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
-/* TABLET */
-
+/* TABLET: 2 LOGOS POR FILA */
 @media (max-width: 1000px) {
-
     .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
     }
 
     .client-logo {
-        flex-basis: calc((100% - 15px) / 2);
-        height: 140px;
+        min-height: 140px;
     }
-
 }
 
-/* CELULARES */
-
+/* CELULARES: SE MANTIENEN 2 COLUMNAS */
 @media (max-width: 550px) {
-
     .clients {
         padding: 55px 0;
     }
@@ -1503,26 +1463,21 @@ textarea {
     }
 
     .client-logo {
-        flex-basis: calc((100% - 12px) / 2);
-        height: 120px;
-        padding: 15px;
+        min-height: 120px;
+        padding: 12px;
     }
 
     .client-logo img {
-        max-width: 145px;
-        max-height: 80px;
+        height: 90px;
+        max-width: 100%;
     }
-
 }
 
-/* CELULARES PEQUEÑOS */
-
+/* CELULARES MUY PEQUEÑOS: 1 LOGO POR FILA */
 @media (max-width: 350px) {
-
-    .client-logo {
-        flex-basis: 100%;
+    .clients-grid {
+        grid-template-columns: 1fr;
     }
-
 }
 
 /* =====================================================
@@ -1558,4 +1513,87 @@ html {
     position: relative;
     border-bottom: 1px solid var(--red);
     box-shadow: 0 1px 8px rgba(227, 6, 19, 0.45);
+}
+/* ==========================================
+   ANIMACIÓN DE APARICIÓN AL HACER SCROLL
+========================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.65,.3,1);
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accesibilidad: evitar animaciones si se solicita */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =====================================================
+   CLIENTES - FONDO TRANSPARENTE EN PAGINA PRINCIPAL
+===================================================== */
+
+.clients {
+    background: #090909 !important;
+    border-top: none;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+.clients .clients-grid {
+    background: transparent;
+    gap: 18px;
+}
+
+.clients .client-logo {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    padding: 10px;
+}
+
+.clients .client-logo::before {
+    display: none;
+}
+
+.clients .client-logo:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: scale(1.04);
+}
+
+.clients .client-logo img {
+    filter: none;
+    opacity: .85;
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.clients .client-logo:hover img {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+/* CENTRAR LOS DOS ÚLTIMOS CLIENTES */
+
+.clients .client-logo:nth-child(5) {
+    grid-column: 2;
+}
+
+.clients .client-logo:nth-child(6) {
+    grid-column: 3;
 }
